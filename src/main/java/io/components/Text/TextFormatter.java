@@ -62,4 +62,20 @@ public class TextFormatter extends TerminalCraft implements Text {
         return String.format("\u001B[38;2;%d;%d;%dm%s\u001B[0m",red,green,blue,text);
 
     }
+
+    @Override
+    public String changeBackgroundColor(String text, String colorCode) {
+
+        colorCode = colorCode.replace("#", "");
+
+        if (colorCode.length() == 3) {
+
+        } else if (colorCode.length() == 6) {
+            red = Integer.parseInt(colorCode.substring(0, 2),16);
+            green = Integer.parseInt((colorCode.substring(2, 4)),16);
+            blue = Integer.parseInt((colorCode.substring(4, 6)),16);
+
+        }
+        return String.format("\u001B[48;2;%d;%d;%dm%s\u001B[0m",red,green,blue,text);
+    }
 }
