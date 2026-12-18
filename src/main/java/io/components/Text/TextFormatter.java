@@ -8,8 +8,6 @@ public class TextFormatter extends TerminalCraft implements Text {
     private int green;
     private int blue;
 
-
-
     /**
      * Reverses the provided text by iterating through its characters
      * from the last index to the first and appending each character
@@ -20,13 +18,13 @@ public class TextFormatter extends TerminalCraft implements Text {
      */
     @Override
     public String reverse(String text) {
-        String reversedText = "";
+        StringBuilder reversedText = new StringBuilder();
 
         for (int i = text.length() - 1; i >= 0; i--) {
-            reversedText += text.charAt(i);
+            reversedText.append(text.charAt(i));
         }
 
-        return reversedText;
+        return reversedText.toString();
     }
 
     /**
@@ -58,9 +56,7 @@ public class TextFormatter extends TerminalCraft implements Text {
 
         colorCode = colorCode.replace("#", "");
 
-        if (colorCode.length() == 3) {
-
-        } else if (colorCode.length() == 6) {
+        if (colorCode.length() == 6) {
             red = Integer.parseInt(colorCode.substring(0, 2),16);
             green = Integer.parseInt((colorCode.substring(2, 4)),16);
             blue = Integer.parseInt((colorCode.substring(4, 6)),16);
@@ -70,19 +66,43 @@ public class TextFormatter extends TerminalCraft implements Text {
 
     }
 
+    /**
+     * Applies a custom background color using ANSI escape sequences.
+     *
+     * @param text      the text to be formatted
+     * @param colorCode the hexadecimal color code used to determine the background color
+     * @return the formatted text with the specified background color
+     */
     @Override
     public String changeBackgroundColor(String text, String colorCode) {
 
+        if(text.equals(null)){
+            return "Text cannot be null";
+        }
         colorCode = colorCode.replace("#", "");
 
-        if (colorCode.length() == 3) {
-
-        } else if (colorCode.length() == 6) {
+        if (colorCode.length() == 6) {
             red = Integer.parseInt(colorCode.substring(0, 2),16);
             green = Integer.parseInt((colorCode.substring(2, 4)),16);
             blue = Integer.parseInt((colorCode.substring(4, 6)),16);
 
+            return String.format("\u001B[48;2;%d;%d;%dm%s\u001B[0m",red,green,blue,text);
         }
-        return String.format("\u001B[48;2;%d;%d;%dm%s\u001B[0m",red,green,blue,text);
+        return "Color code can have 3 or 6 characters";
+
+    }
+
+    /**
+     * Applies italic formatting to the provided text using ANSI escape sequences.
+     *
+     * @param text the text to be formatted
+     * @return the formatted text with italic styling
+     */
+    @Override
+    public String italicText(String text) {
+        if(!text.equals(null)){
+            return "\u001B[3m" + text + "\u001B[0m";
+        }
+        return "Text cannot be empty";
     }
 }
