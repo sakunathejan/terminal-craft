@@ -55,6 +55,16 @@ public class TerminalCraft {
         return new TextFormatter().changeBackgroundColor(text,colorCode);
     }
 
+    /**
+     * Applies italic formatting to the provided text using ANSI escape sequences.
+     *
+     * @param text the text to be formatted
+     * @return the formatted text with italic styling
+     */
+    public static String italic(String text) {
+        return new TextFormatter().italicText(text);
+    }
+
 
 
 }
