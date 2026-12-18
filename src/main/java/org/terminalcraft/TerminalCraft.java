@@ -44,6 +44,13 @@ public class TerminalCraft {
         return new TextFormatter().changeTextColor(text,colorCode);
     }
 
+    /**
+     * Applies a custom background color to the provided text using a hexadecimal color code.
+     *
+     * @param text      the text to be displayed with a background color
+     * @param colorCode the hexadecimal color code used to determine the background color
+     * @return the formatted text with the specified background color
+     */
     public static String background(String text, String colorCode) {
         return new TextFormatter().changeBackgroundColor(text,colorCode);
     }
