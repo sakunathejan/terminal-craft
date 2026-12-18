@@ -1,6 +1,7 @@
 package org.terminalcraft;
 
-import io.components.Text.TextFormatter;
+
+import org.terminalcraft.TextFormatter;
 
 public class TerminalCraft {
 

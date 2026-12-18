@@ -1,8 +1,6 @@
-package io.components.Text;
+package org.terminalcraft;
 
-import org.terminalcraft.*;
-
-public class TextFormatter{
+class TextFormatter{
 
     private int red;
     private int green;
@@ -17,7 +15,7 @@ public class TextFormatter{
      * @return the reversed text
      */
     public String reverse(String text) {
-        StringBuilder reversedText = new StringBuilder();
+       StringBuilder reversedText = new StringBuilder();
 
         for (int i = text.length() - 1; i >= 0; i--) {
             reversedText.append(text.charAt(i));
@@ -95,6 +93,13 @@ public class TextFormatter{
      * @return the formatted text with italic styling
      */
     public String italicText(String text) {
+
         return "\u001B[3m" + text + "\u001B[0m";
     }
+
+    public String underlineText(String text) {
+        return "\u001B[4m" + text + "\u001B[0m";
+    }
+
+
 }
