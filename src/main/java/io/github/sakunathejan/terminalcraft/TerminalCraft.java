@@ -1,9 +1,10 @@
-package org.terminalcraft;
+package io.github.sakunathejan.terminalcraft;
 
-
-import org.terminalcraft.TextFormatter;
+import io.github.sakunathejan.terminalcraft.text.Text;
 
 public class TerminalCraft {
+
+    private static final Text TEXT = new Text();
 
     /**
      * Reverses the text provided by the user.
@@ -15,7 +16,7 @@ public class TerminalCraft {
      * @return the reversed text
      */
     public static String format(String text) {
-        return new TextFormatter().reverse(text);
+        return TEXT.reverseText(text);
     }
 
     /**
@@ -29,7 +30,8 @@ public class TerminalCraft {
      * @return
      */
     public static String format(String text, boolean isBold) {
-        return new TextFormatter().boldText(text,isBold);
+
+        return TEXT.boldText(text,isBold);
     }
 
     /**
@@ -42,7 +44,7 @@ public class TerminalCraft {
      * @return the reversed text
      */
     public static String foreground(String text, String colorCode) {
-        return new TextFormatter().changeTextColor(text,colorCode);
+        return TEXT.changeTextColor(text,colorCode);
     }
 
     /**
@@ -53,7 +55,7 @@ public class TerminalCraft {
      * @return the formatted text with the specified background color
      */
     public static String background(String text, String colorCode) {
-        return new TextFormatter().changeBackgroundColor(text,colorCode);
+        return TEXT.changeBackgroundColor(text,colorCode);
     }
 
     /**
@@ -63,7 +65,7 @@ public class TerminalCraft {
      * @return the formatted text with italic styling
      */
     public static String italic(String text) {
-        return  text.isEmpty() ? "Text cannot be empty" : new TextFormatter().italicText(text);
+        return  text.isEmpty() ? "Text cannot be empty" : TEXT.italicText(text);
     }
 
     /**
@@ -73,11 +75,17 @@ public class TerminalCraft {
      * @return the formatted text with underline styling
      */
     public static String underline(String text) {
-        return new TextFormatter().underlineText(text);
+        return TEXT.underlineText(text);
     }
 
+    /**
+     * Applies strikethrough formatting to the provided text using ANSI escape sequences.
+     *
+     * @param text the text to be formatted
+     * @return the formatted text with strikethrough styling
+     */
     public static String strikethrough(String text) {
-        return new TextFormatter().strikethroughText(text);
+        return TEXT.strikethroughText(text);
     }
 
 

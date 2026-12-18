@@ -1,4 +1,4 @@
-package org.terminalcraft;
+package io.github.sakunathejan.terminalcraft.text;
 
 class TextFormatter{
 
@@ -101,5 +101,11 @@ class TextFormatter{
         return "\u001B[4m" + text + "\u001B[0m";
     }
 
+    public String strikethroughText(String text) {
+        return "\u001B[9m" + text + "\u001B[0m";
+    }
 
+    public String dimText(String text) {
+        return "\u001B[2m" + text + "\u001B[22m";
+    }
 }
