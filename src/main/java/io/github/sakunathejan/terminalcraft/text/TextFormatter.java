@@ -37,7 +37,7 @@ class TextFormatter{
         if (isBold) {
             return "\u001B[1m" + text + "\u001B[0m";
         }
-        return text;
+        return text.replaceAll("\\u001B\\[[0-9;]*m", "");
     }
 
     /**
@@ -51,14 +51,18 @@ class TextFormatter{
 
         colorCode = colorCode.replace("#", "");
 
-        if (colorCode.length() == 6) {
+        if (colorCode.length() == 6 && !text.isEmpty()) {
             red = Integer.parseInt(colorCode.substring(0, 2),16);
             green = Integer.parseInt((colorCode.substring(2, 4)),16);
             blue = Integer.parseInt((colorCode.substring(4, 6)),16);
 
+        }else if(text.isEmpty()){
+            return "Empty text";
+        }else if(colorCode.length() < 6){
+            return "Color code length is invalid";
         }
-        return String.format("\u001B[38;2;%d;%d;%dm%s\u001B[0m",red,green,blue,text);
 
+        return String.format("\u001B[38;2;%d;%d;%dm%s\u001B[0m",red,green,blue,text);
     }
 
     /**
@@ -80,10 +84,12 @@ class TextFormatter{
             green = Integer.parseInt((colorCode.substring(2, 4)),16);
             blue = Integer.parseInt((colorCode.substring(4, 6)),16);
 
-            return String.format("\u001B[48;2;%d;%d;%dm%s\u001B[0m",red,green,blue,text);
+        }else if(text.isEmpty()){
+            return "Empty text";
+        }else if(colorCode.length() < 6){
+            return "Color code length is invalid";
         }
-        return "Color code can have 6 characters only";
-
+        return String.format("\u001B[48;2;%d;%d;%dm%s\u001B[0m",red,green,blue,text);
     }
 
     /**

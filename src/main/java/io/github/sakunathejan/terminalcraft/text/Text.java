@@ -5,11 +5,11 @@ public class Text {
     private final TextFormatter formatter = new TextFormatter();
 
     public String reverseText(String text) {
-        return formatter.reverse(text);
+        return text.isEmpty() ? "Parameters cannot be empty" : formatter.reverse(text);
     }
 
     public String boldText(String text, boolean isBold){
-        return formatter.boldText(text,isBold);
+        return text.isEmpty() ? "Parameters cannot be empty" : formatter.boldText(text,isBold);
     }
 
     public String changeTextColor(String text, String colorCode) {
@@ -21,14 +21,14 @@ public class Text {
     }
 
     public String italicText(String text) {
-        return formatter.italicText(text);
+        return text.isEmpty() ? "Parameters cannot be empty" : formatter.italicText(text);
     }
 
     public String underlineText(String text) {
-        return formatter.underlineText(text);
+        return text.isEmpty() ? "Parameters cannot be empty" : formatter.underlineText(text);
     }
 
     public String strikethroughText(String text) {
-        return formatter.strikethroughText(text);
+        return text.isEmpty() ? "Parameters cannot be empty" : formatter.strikethroughText(text);
     }
 }
