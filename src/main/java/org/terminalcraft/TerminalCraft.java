@@ -44,6 +44,10 @@ public class TerminalCraft {
         return new TextFormatter().changeTextColor(text,colorCode);
     }
 
+    public static String background(String text, String colorCode) {
+        return new TextFormatter().changeBackgroundColor(text,colorCode);
+    }
+
 
 
 }
