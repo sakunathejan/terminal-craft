@@ -76,6 +76,10 @@ public class TerminalCraft {
         return new TextFormatter().underlineText(text);
     }
 
+    public static String strikethrough(String text) {
+        return new TextFormatter().strikethroughText(text);
+    }
+
 
 
 }
