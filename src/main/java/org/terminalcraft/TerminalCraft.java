@@ -65,6 +65,16 @@ public class TerminalCraft {
         return  text.isEmpty() ? "Text cannot be empty" : new TextFormatter().italicText(text);
     }
 
+    /**
+     * Applies underline formatting to the provided text using ANSI escape sequences.
+     *
+     * @param text the text to be underlined
+     * @return the formatted text with underline styling
+     */
+    public static String underline(String text) {
+        return new TextFormatter().underlineText(text);
+    }
+
 
 
 }
