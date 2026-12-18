@@ -62,7 +62,7 @@ public class TerminalCraft {
      * @return the formatted text with italic styling
      */
     public static String italic(String text) {
-        return new TextFormatter().italicText(text);
+        return  text.isEmpty() ? "Text cannot be empty" : new TextFormatter().italicText(text);
     }
 
 

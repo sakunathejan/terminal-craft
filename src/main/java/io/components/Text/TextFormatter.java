@@ -2,7 +2,7 @@ package io.components.Text;
 
 import org.terminalcraft.*;
 
-public class TextFormatter extends TerminalCraft implements Text {
+public class TextFormatter{
 
     private int red;
     private int green;
@@ -16,7 +16,6 @@ public class TextFormatter extends TerminalCraft implements Text {
      * @param text the text to be reversed
      * @return the reversed text
      */
-    @Override
     public String reverse(String text) {
         StringBuilder reversedText = new StringBuilder();
 
@@ -36,7 +35,6 @@ public class TextFormatter extends TerminalCraft implements Text {
      * @param isBold determines whether bold formatting should be applied
      * @return the formatted text if bold is enabled, otherwise the original text
      */
-    @Override
     public String boldText(String text, boolean isBold) {
         if (isBold) {
             return "\u001B[1m" + text + "\u001B[0m";
@@ -51,7 +49,6 @@ public class TextFormatter extends TerminalCraft implements Text {
      * @param colorCode the hexadecimal color code used to determine the text color
      * @return the formatted text with the specified color
      */
-    @Override
     public String changeTextColor(String text, String colorCode) {
 
         colorCode = colorCode.replace("#", "");
@@ -73,11 +70,10 @@ public class TextFormatter extends TerminalCraft implements Text {
      * @param colorCode the hexadecimal color code used to determine the background color
      * @return the formatted text with the specified background color
      */
-    @Override
     public String changeBackgroundColor(String text, String colorCode) {
 
-        if(text.equals(null)){
-            return "Text cannot be null";
+        if(text.isEmpty()||colorCode.isEmpty()){
+            return "Parameters cannot be empty";
         }
         colorCode = colorCode.replace("#", "");
 
@@ -88,7 +84,7 @@ public class TextFormatter extends TerminalCraft implements Text {
 
             return String.format("\u001B[48;2;%d;%d;%dm%s\u001B[0m",red,green,blue,text);
         }
-        return "Color code can have 3 or 6 characters";
+        return "Color code can have 6 characters only";
 
     }
 
@@ -98,11 +94,7 @@ public class TextFormatter extends TerminalCraft implements Text {
      * @param text the text to be formatted
      * @return the formatted text with italic styling
      */
-    @Override
     public String italicText(String text) {
-        if(!text.equals(null)){
-            return "\u001B[3m" + text + "\u001B[0m";
-        }
-        return "Text cannot be empty";
+        return "\u001B[3m" + text + "\u001B[0m";
     }
 }
