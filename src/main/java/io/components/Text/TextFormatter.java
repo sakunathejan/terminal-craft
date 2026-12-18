@@ -46,6 +46,13 @@ public class TextFormatter extends TerminalCraft implements Text {
         return text;
     }
 
+    /**
+     * Applies a custom text color using ANSI escape sequences.
+     *
+     * @param text      the text to be formatted
+     * @param colorCode the hexadecimal color code used to determine the text color
+     * @return the formatted text with the specified color
+     */
     @Override
     public String changeTextColor(String text, String colorCode) {
 
